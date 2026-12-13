@@ -9,7 +9,6 @@ pipeline {
                 git url: 'https://github.com/martynakl683/app-python.git', branch: 'main'
             }
         }
-
         stage('Build Docker Image') {
             steps {
                 script {
@@ -20,7 +19,7 @@ pipeline {
         stage('Run Docker Container') {
             steps {
                 script {
-                    docker.image("${env.DOCKER_IMAGE}:latest").run("-p 5000:5000")
+                    docker.image("${env.DOCKER_IMAGE}:latest").run("-p 5001:5000")
                 }
             }
         }
